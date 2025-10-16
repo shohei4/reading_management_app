@@ -27,7 +27,8 @@ public class UserLogic {
 
 		}
 	}
-
+	
+	
 	/**
 	 * ユーザー情報を１件追加する
 	 * 
@@ -45,7 +46,7 @@ public class UserLogic {
 			return dao.create(conn, model);
 		}
 	}
-
+	
 	/**
 	 * ユーザー情報を1件更新
 	 * 
@@ -55,14 +56,14 @@ public class UserLogic {
 	 * @throws SQLException
 	 */
 	public int update(UserModel model) throws ClassNotFoundException, SQLException {
-
+		
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
 			UserDAO dao = new UserDAO();
 
 			return dao.update(conn, model);
 		}
-
+		
 	}
 
 }

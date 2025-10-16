@@ -37,19 +37,19 @@ public class ReplyEdit extends HttpServlet {
 	 */
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		
 		//リクエストパラメータを取得
 		int id = Integer.parseInt(request.getParameter("id"));
 
 		try {
-
+			
 			ReplyLogic logic = new ReplyLogic();
-
+			
 			//返信編集画面で表示するために返信コメントを1件取得
 			ReplyModel replyModel = logic.findOne(id);
-
+			
 			request.setAttribute("replyModel", replyModel);
-
+			
 			//返信編集画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/replyEdit.jsp");
 			dispatcher.forward(request, response);
@@ -70,55 +70,54 @@ public class ReplyEdit extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		
 		//リクエストパラメータを取得
 		int id = Integer.parseInt(request.getParameter("id"));
 		String reply = request.getParameter("reply");
 
 		try {
-
+			
 			//バリデーションチェック
 			ReplyValidation validate = new ReplyValidation(request);
-			Map<String, String> errors = validate.validate();
-
-			if (validate.hasErrors()) {
-
+			Map<String,String> errors = validate.validate();
+			
+			if(validate.hasErrors()) {
+				
 				request.setAttribute("errors", errors);
 				
-				//jsp側で表示するためにリクエストパラメータをMapに入れる
-				Map<String, String> replyModel = new HashMap<String, String>();
-
+				Map<String,String> replyModel = new HashMap<String,String>();
+				
 				replyModel.put("id", String.valueOf(id));
 				replyModel.put("reply", reply);
-
+				
 				request.setAttribute("replyModel", replyModel);
-
+				
 				//返信編集画面へフォワード
 				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/replyEdit.jsp");
 				dispatcher.forward(request, response);
-
+				
 				return;
-
+				
 			}
 
 			ReplyLogic logic = new ReplyLogic();
-
+			
 			//リクエストパラメータをモデルに設定
 			ReplyModel replyModel = new ReplyModel();
 			replyModel.setId(id);
 			replyModel.setReply(reply);
-
+			
 			//返信編集する
 			if (!logic.edit(reply, id)) {
-
+				
 				request.setAttribute("replyModel", replyModel);
-
+				
 				//エラーがあった場合コメント編集画面へフォワード
 				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/replyEdit.jsp");
 				dispatcher.forward(request, response);
 
 			}
-
+			
 			//CommentListへリダイレクト
 			response.sendRedirect(request.getContextPath() + "/CommentList");
 

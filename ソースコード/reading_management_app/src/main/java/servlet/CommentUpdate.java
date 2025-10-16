@@ -42,7 +42,7 @@ public class CommentUpdate extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		
 		//リクエストパラメータを取得
 		int id = Integer.parseInt(request.getParameter("id"));
 		int isDeleted = Integer.parseInt(request.getParameter("isDeleted"));
@@ -50,16 +50,16 @@ public class CommentUpdate extends HttpServlet {
 		try {
 
 			CommentLogic logic = new CommentLogic();
-
-			//コメントを1件更新(削除更新)
-			if (!logic.update(isDeleted, id)) {
+			
+		//コメントを1件更新(削除更新)
+			if (!logic.update(isDeleted,id)) {
 				//アップデートに失敗した場合CommentListへリダイレクト
 				response.sendRedirect(request.getContextPath() + "/CommentList");
 			}
-
+			
 			//コメントリストへリダイレクト
 			response.sendRedirect(request.getContextPath() + "/CommentList");
-
+			
 		} catch (ClassNotFoundException | SQLException e) {
 			// TODO 自動生成された catch ブロック
 			e.printStackTrace();

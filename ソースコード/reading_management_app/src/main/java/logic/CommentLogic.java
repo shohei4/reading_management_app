@@ -9,24 +9,24 @@ import database.DBConnection;
 import model.CommentModel;
 
 public class CommentLogic {
-
+	
 	/**
 	 * コメントを全件取得
 	 * @return CommentModelのArrayList
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public List<CommentModel> findAll(int userId) throws ClassNotFoundException, SQLException {
+	public List<CommentModel> findAll(int userId, int bookId) throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
 
 			CommentDAO dao = new CommentDAO();
 
-			return dao.findAll(conn, userId);
+			return dao.findAll(conn, userId, bookId);
 		}
 	}
-
+	
 	/**
 	 * コメントを１件取得
 	 * @param id
@@ -34,7 +34,7 @@ public class CommentLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public CommentModel findOne(int id) throws ClassNotFoundException, SQLException {
+	public CommentModel findOne(int id)throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
@@ -44,7 +44,7 @@ public class CommentLogic {
 			return dao.findOne(conn, id);
 		}
 	}
-
+	
 	/**
 	 * コメントをキーワード検索
 	 * @param key
@@ -62,7 +62,7 @@ public class CommentLogic {
 			return dao.findByKeyWord(conn, userId, key);
 		}
 	}
-
+	
 	/**
 	 * コメントを１件登録
 	 * @param model
@@ -99,7 +99,7 @@ public class CommentLogic {
 			return dao.update(conn, isDeleted, id);
 		}
 	}
-
+	
 	/**
 	 * コメントを１件編集
 	 * @param comment
@@ -108,7 +108,7 @@ public class CommentLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public boolean edit(String comment, int id) throws ClassNotFoundException, SQLException {
+	public boolean edit(String comment, int id)throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();

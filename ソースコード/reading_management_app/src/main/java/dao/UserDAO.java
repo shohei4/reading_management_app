@@ -54,7 +54,7 @@ public class UserDAO {
 		return model;
 
 	}
-
+	
 	public UserModel findOne(Connection connection, int id) {
 		UserModel model = new UserModel();
 		try {
@@ -63,7 +63,7 @@ public class UserDAO {
 
 			//SQL文の実行準備
 			try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-
+				
 				stmt.setInt(1, id);
 				//SQL文の実行
 				try (ResultSet rs = stmt.executeQuery()) {
@@ -124,7 +124,7 @@ public class UserDAO {
 		}
 		return DatabaseSettings.DB_EXECUTION_SUCCESS;
 	}
-
+	
 	/**
 	 * ユーザー情報を1件更新する
 	 * 

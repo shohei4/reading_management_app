@@ -38,11 +38,11 @@ public class CommentModel implements Serializable {
 	public void setUserId(int userId) {
 		this.userId = userId;
 	}
-
+	
 	public String getUserName() {
 		return this.userName;
 	}
-
+	
 	public void setUserName(String userName) {
 		this.userName = userName;
 	}
@@ -54,19 +54,19 @@ public class CommentModel implements Serializable {
 	public void setBookId(int bookId) {
 		this.bookId = bookId;
 	}
-
+	
 	public String getTitle() {
 		return this.title;
 	}
-
+	
 	public void setTitle(String title) {
 		this.title = title;
 	}
-
+	
 	public String getAuthorName() {
 		return this.authorName;
 	}
-
+	
 	public void setAuthorName(String authorName) {
 		this.authorName = authorName;
 	}
@@ -94,27 +94,27 @@ public class CommentModel implements Serializable {
 	public void setIsDeleted(int isDeleted) {
 		this.isDeleted = isDeleted;
 	}
-
-	public List<ReplyModel> getReplyItems() {
+	
+	public List<ReplyModel> getReplyItems(){
 		return this.replyItems;
 	}
-
+	
 	public void setReplyItems(List<ReplyModel> replyItems) {
 		this.replyItems = replyItems;
 	}
-
+	
 	public int getFavorite() {
 		return this.favorite;
 	}
-
+	
 	public void setFavorite(int favorite) {
 		this.favorite = favorite;
 	}
-
+	
 	public int getFavoriteCount() {
 		return this.favoriteCount;
 	}
-
+	
 	public void setFavoriteCount(int favoriteCount) {
 		this.favoriteCount = favoriteCount;
 	}

@@ -8,24 +8,14 @@ import settings.MessageSettings;
 import util.Validation;
 import util.ValidationUtil;
 
-/**
- * 本情報のバリデーションクラス
- */
 public class BookItemValidation extends Validation {
 
-	/**
-	 * コンストラクタ
-	 * @param request　リクエストオブジェクト
-	 */
 	public BookItemValidation(HttpServletRequest request) {
 
 		super(request);
 
 	}
-	
-	/**
-	 * バリデーションチェック
-	 */
+
 	public Map<String, String> validate() {
 		
 		// 題名のバリデーション

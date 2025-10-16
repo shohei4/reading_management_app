@@ -40,6 +40,7 @@ pageContext.setAttribute("title", "共有画面", PageContext.PAGE_SCOPE);
 										<button type="submit" class="btn btn-outline-primary">コメント</button>
 										<input type="hidden" name="bookId" value="${item.id }"/>
 									</form>
+									<a href="/reading_management_app/CommentList?bookId=${item.id}">コメント一覧</a>
 							</div>
 						</div>
 					</div>	

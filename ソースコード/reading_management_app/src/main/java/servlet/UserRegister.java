@@ -88,7 +88,7 @@ public class UserRegister extends HttpServlet {
 			//ユーザー情報をテーブルに追加
 			UserLogic logic = new UserLogic();
 			int ret = logic.create(user);
-
+			
 			// 実行結果により処理を切り替える。
 			switch (ret) {
 			case DatabaseSettings.DB_EXECUTION_SUCCESS:

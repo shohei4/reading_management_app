@@ -22,20 +22,19 @@ import settings.PageSettings;
 @WebServlet("/CommentFavoriteUpdate")
 public class CommentFavoriteUpdate extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
-	/**
-	 * @see HttpServlet#HttpServlet()
-	 */
-	public CommentFavoriteUpdate() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public CommentFavoriteUpdate() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		response.getWriter().append("Served at: ").append(request.getContextPath());
 	}
@@ -43,77 +42,78 @@ public class CommentFavoriteUpdate extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		//リクエストパラメータを取得
 		String commentIdStr = request.getParameter("commentId");
-
+		
 		String flagStr = request.getParameter("flag");
-
+				
 		try {
-
+			
 			//ユーザー情報をセションスコープから取得
 			HttpSession session = request.getSession();
-			UserModel user = (UserModel) session.getAttribute("user");
+			UserModel user = (UserModel)session.getAttribute("user");
 			int userId = user.getId();
-
+			
 			FavoriteModel favoriteModel = new FavoriteModel();
-
+			
 			favoriteModel.setUserId(userId);
-
+			
 			FavoriteLogic logic = new FavoriteLogic();
-
+			
 			//リクエストパラメータのnullチェック
 			int commentId = 0;
-
-			if (commentIdStr != null) {
-
-				commentId = Integer.parseInt(commentIdStr);
-
-				favoriteModel.setCommentId(commentId);
-
+					
+			if(commentIdStr != null) {
+				
+				 commentId = Integer.parseInt(commentIdStr);
+							 
+				 favoriteModel.setCommentId(commentId);
+				
 			}
-
+			
 			//処理の分岐に使用する値flagのnullチェック
 			int flag = 0;
-
-			if (flagStr != null) {
-
+			
+			if(flagStr != null) {
+				
 				flag = Integer.parseInt(flagStr);
 			}
-
+			
 			/*
 			 * flag = 1：いいねを登録
 			 * flag = 2：いいねを削除
 			 */
-			if (flag == 1) {
-
-				if (!logic.createC(favoriteModel)) {
-
+			if(flag == 1) {
+				
+				if(!logic.createC(favoriteModel)) {
+					
+					//エラーがあった場合CommentListへリダイレクト
+					 response.sendRedirect(request.getContextPath() + "/CommentList");
+					 
+				 }
+				
+			}else if(flag == 2) {
+				
+				if(!logic.deleteC(favoriteModel)) {
+					
 					//エラーがあった場合CommentListへリダイレクト
 					response.sendRedirect(request.getContextPath() + "/CommentList");
-
+					
 				}
-
-			} else if (flag == 2) {
-
-				if (!logic.deleteC(favoriteModel)) {
-
-					//エラーがあった場合CommentListへリダイレクト
-					response.sendRedirect(request.getContextPath() + "/CommentList");
-
-				}
-
+				
 			}
-
+			
 			//リクエストスコープに保存
-			request.setAttribute("favoriteModel", favoriteModel);
-
+			 request.setAttribute("favoriteModel", favoriteModel);
+			 
 			//CommentListへリダイレクト
-			response.sendRedirect(request.getContextPath() + "/CommentList");
+			 response.sendRedirect(request.getContextPath() + "/CommentList");
 
-		} catch (ClassNotFoundException | SQLException e) {
+
+			
+		}catch(ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
 
 			// エラーページへフォワードする。
@@ -121,9 +121,9 @@ public class CommentFavoriteUpdate extends HttpServlet {
 			dispatcher.forward(request, response);
 
 			return;
-
+			
 		}
-
+		
 	}
 
 }

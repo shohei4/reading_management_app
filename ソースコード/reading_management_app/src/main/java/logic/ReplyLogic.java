@@ -9,7 +9,7 @@ import database.DBConnection;
 import model.ReplyModel;
 
 public class ReplyLogic {
-
+	
 	/**
 	 * 返信を全件取得
 	 * @param commentId
@@ -27,7 +27,7 @@ public class ReplyLogic {
 			return dao.findAll(conn, userId, commentId);
 		}
 	}
-
+	
 	/**
 	 * 返信を１件取得
 	 * @param id
@@ -35,7 +35,7 @@ public class ReplyLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public ReplyModel findOne(int id) throws ClassNotFoundException, SQLException {
+	public ReplyModel findOne(int id)throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
@@ -54,8 +54,7 @@ public class ReplyLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public List<ReplyModel> findByKeyWord(int userId, int commentId, String key)
-			throws ClassNotFoundException, SQLException {
+	public List<ReplyModel> findByKeyWord(int userId, int commentId , String key) throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
@@ -65,7 +64,7 @@ public class ReplyLogic {
 			return dao.findByKeyWord(conn, userId, commentId, key);
 		}
 	}
-
+	
 	/**
 	 * 返信を１件登録
 	 * @param model
@@ -83,7 +82,7 @@ public class ReplyLogic {
 			return dao.create(conn, model);
 		}
 	}
-
+	
 	/**
 	 * 返信を１件更新
 	 * @param isDeleted
@@ -92,7 +91,7 @@ public class ReplyLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public boolean update(int isDeleted, int id) throws ClassNotFoundException, SQLException {
+	public boolean update(int isDeleted,int id) throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();
@@ -102,7 +101,7 @@ public class ReplyLogic {
 			return dao.update(conn, isDeleted, id);
 		}
 	}
-
+	
 	/**
 	 * 返信を１件編集
 	 * @param reply
@@ -111,7 +110,7 @@ public class ReplyLogic {
 	 * @throws ClassNotFoundException
 	 * @throws SQLException
 	 */
-	public boolean edit(String reply, int id) throws ClassNotFoundException, SQLException {
+	public boolean edit(String reply,int id) throws ClassNotFoundException, SQLException {
 
 		try (DBConnection db = new DBConnection()) {
 			Connection conn = db.getInstance();

@@ -21,53 +21,55 @@ import settings.PageSettings;
 @WebServlet("/SharedBookList")
 public class SharedBookList extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-
-	/**
-	 * @see HttpServlet#HttpServlet()
-	 */
-	public SharedBookList() {
-		super();
-		// TODO Auto-generated constructor stub
-	}
+       
+    /**
+     * @see HttpServlet#HttpServlet()
+     */
+    public SharedBookList() {
+        super();
+        // TODO Auto-generated constructor stub
+    }
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-
+	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+		
 		try {
-
+			
+			
 			List<BookItemModel> items = null;
-
+			
 			BookItemLogic logic = new BookItemLogic();
-
+			
 			/*
 			 * keyがnullでない：キーワード検索
 			 * keyがnull：全権取得
 			 */
 			if (request.getParameter("key") != null) {
-
-				items = logic.findByKeyWordShared(request.getParameter("key"));
-
+				
+				items  = logic.findByKeyWordShared(request.getParameter("key"));
+				
 				//キーワードをリクエストスコープに保存
-
+				
 				request.setAttribute("key", request.getParameter("key"));
-
-			} else {
-
+				
+			}else {
+				
 				items = logic.findAllShared();
-
+				
 			}
-
+			
 			//取得した本情報をリクエストスコープに保存
 			request.setAttribute("items", items);
-
+		
 			//共有画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/sharedBookList.jsp");
 			dispatcher.forward(request, response);
-
-		} catch (ClassNotFoundException | SQLException e) {
+			
+			
+			
+		}catch (ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
 
 			// エラーページへフォワードする。
@@ -81,8 +83,7 @@ public class SharedBookList extends HttpServlet {
 	/**
 	 * @see HttpServlet#doPost(HttpServletRequest request, HttpServletResponse response)
 	 */
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		doGet(request, response);
 	}

@@ -70,28 +70,27 @@ public class BookRegister extends HttpServlet {
 			String formattedDate = simpleDateFormat.format(today);
 			//PreparedStatmentに登録
 			java.sql.Date registrationDate = java.sql.Date.valueOf(formattedDate);
-
+			
 			//バリデーションチェック
 			BookItemValidation validate = new BookItemValidation(request);
-			Map<String, String> errors = validate.validate();
-
-			if (validate.hasErrors()) {
-
+			Map<String,String> errors = validate.validate();
+			
+			if(validate.hasErrors()) {
+				
 				request.setAttribute("errors", errors);
 				
-				//jsp側で表示するためにリクエストパラメータをMapに入れる
-				Map<String, String> bookItem = new HashMap<String, String>();
+				Map<String, String> bookItem = new HashMap<String,String>();
 				bookItem.put("title", title);
 				bookItem.put("authorName", authorName);
 				bookItem.put("thoughts", thoughts);
 				bookItem.put("memo", memo);
-
+				
 				request.setAttribute("bookItem", bookItem);
-
+				
 				//本情報登録画面にフォワード
 				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/bookRegister.jsp");
 				dispatcher.forward(request, response);
-
+				
 			}
 
 			//セッションスコープからユーザー情報を取得
@@ -109,7 +108,7 @@ public class BookRegister extends HttpServlet {
 
 			//テーブルに登録
 			BookItemLogic logic = new BookItemLogic();
-			if (!logic.create(bookItem)) {
+			if(!logic.create(bookItem)) {
 				// エラーがあったときは、bookRegister.jspへフォワードする。
 				RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/jsp/bookRegister.jsp");
 				//リクエストスコープに保存
@@ -118,7 +117,7 @@ public class BookRegister extends HttpServlet {
 
 				return;
 			}
-
+			
 			//BookListへリダイレクト
 			response.sendRedirect(request.getContextPath() + "/BookList");
 

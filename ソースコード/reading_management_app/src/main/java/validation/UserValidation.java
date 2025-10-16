@@ -8,22 +8,16 @@ import settings.MessageSettings;
 import util.Validation;
 import util.ValidationUtil;
 
-/**
- * ユーザー情報のバリデーションクラス
- */
 public class UserValidation extends Validation {
 
 	/**
 	 * コンストラクタ
-	 * @param request　リクエストオブジェクト
+	 * @param request
 	 */
 	public UserValidation(HttpServletRequest request) {
 		super(request);
 	}
-	
-	/**
-	 * バリデーションチェック
-	 */
+
 	public Map<String, String> validate() {
 
 		//メールアドレスバリデーション

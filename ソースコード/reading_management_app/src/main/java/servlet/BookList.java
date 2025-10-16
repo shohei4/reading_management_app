@@ -39,43 +39,44 @@ public class BookList extends HttpServlet {
 			throws ServletException, IOException {
 
 		try {
-
+			
 			//セションスコープからユーザー情報を取得
 			HttpSession session = request.getSession();
 			UserModel user = (UserModel) session.getAttribute("user");
 
 			int userId = user.getId();
-
+			
 			BookItemLogic logic = new BookItemLogic();
-
+			
 			List<BookItemModel> items = null;
-
+			
 			/*
 			 * keyあり；キーワード検索
 			 * keyなし；全権取得
 			 */
 			if (request.getParameter("key") != null) {
-
-				items = logic.findByKeyWordPersonal(user.getId(), request.getParameter("key"));
-
+		
+				items  = logic.findByKeyWordPersonal(user.getId(), request.getParameter("key"));
+				
 				//リクエストスコープに保存
 				request.setAttribute("key", request.getParameter("key"));
-
-			} else {
-
+				
+			}else {
+				
 				items = logic.findAllPersonal(userId);
-
+			
 			}
-
+			
 			//リクエストスコープに保存
 			request.setAttribute("items", items);
-
+			
 			//個人用画面へフォワード
 			RequestDispatcher dispatcher = request.getRequestDispatcher("WEB-INF/jsp/bookList.jsp");
 			dispatcher.forward(request, response);
+			
 
 		} catch (ClassNotFoundException | SQLException e) {
-
+			
 			e.printStackTrace();
 
 			// エラーページへフォワードする。

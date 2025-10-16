@@ -10,7 +10,7 @@ import java.util.List;
 import model.ReplyModel;
 
 public class ReplyDAO {
-
+	
 	/**
 	 * 基本となるSQL文
 	 */
@@ -31,14 +31,14 @@ public class ReplyDAO {
 			+ "ON r.user_id=u.id "
 			+ "LEFT JOIN favorite_r f "
 			+ "ON r.id=f.reply_id ";
-
+	
 	/**
 	 * 返信を全件取得
 	 * @param connection
 	 * @param commentId
 	 * @return　ReplyModelのArrayList
 	 */
-	public List<ReplyModel> findAll(Connection connection, int userId, int commentId) {
+	public List<ReplyModel> findAll(Connection connection,int userId , int commentId) {
 
 		List<ReplyModel> list = new ArrayList<ReplyModel>();
 
@@ -50,7 +50,7 @@ public class ReplyDAO {
 					+ "ORDER BY r.id desc";
 
 			try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-
+				
 				stmt.setInt(1, userId);
 				stmt.setInt(2, commentId);
 
@@ -82,7 +82,7 @@ public class ReplyDAO {
 		}
 		return list;
 	}
-
+	
 	/**
 	 * 返信をキーワード検索
 	 * @param connection
@@ -90,7 +90,7 @@ public class ReplyDAO {
 	 * @param key
 	 * @return　ReplyModelのArrayList
 	 */
-	public List<ReplyModel> findByKeyWord(Connection connection, int userId, int commentId, String key) {
+	public List<ReplyModel> findByKeyWord(Connection connection, int userId, int commentId,  String key) {
 
 		List<ReplyModel> list = new ArrayList<ReplyModel>();
 
@@ -135,49 +135,49 @@ public class ReplyDAO {
 		}
 		return list;
 	}
-
+	
 	/**
 	 * 返信を１件取得
 	 * @param connection
 	 * @param id
 	 * @return　 ReplyModel
 	 */
-	public ReplyModel findOne(Connection connection, int id) {
-
+	public ReplyModel findOne(Connection connection, int id ) {
+		
 		ReplyModel model = new ReplyModel();
-
+		
 		try {
 			String sql = "SELECT id,comment_id,reply "
 					+ "FROM reply "
 					+ "WHERE id=? "
 					+ "AND is_deleted=0";
-
-			try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+			
+			try(PreparedStatement stmt = connection.prepareStatement(sql)){
 				stmt.setInt(1, id);
-
-				try (ResultSet rs = stmt.executeQuery()) {
-
-					if (rs.next()) {
-
+				
+				try(ResultSet rs = stmt.executeQuery()){
+					
+					if(rs.next()) {
+						
 						model.setId(rs.getInt("id"));
 						model.setCommentId(rs.getInt("comment_id"));
 						model.setReply(rs.getString("reply"));
-
-					} else {
-
-						model = null;
-
+						
+					}else {
+						
+						model  = null;
+						
 					}
 				}
 			}
-		} catch (SQLException e) {
+		}catch(SQLException e) {
 			e.printStackTrace();
-
+			
 			return null;
 		}
 		return model;
 	}
-
+	
 	/**
 	 * 返信を１件登録
 	 * @param connection
@@ -207,7 +207,7 @@ public class ReplyDAO {
 				stmt.setInt(5, model.getIsDeleted());
 				stmt.executeUpdate();
 			}
-
+			
 		} catch (SQLException e) {
 
 			e.printStackTrace();
@@ -247,7 +247,7 @@ public class ReplyDAO {
 		return true;
 
 	}
-
+	
 	/**
 	 * 返信を１件編集
 	 * @param connection
@@ -277,5 +277,5 @@ public class ReplyDAO {
 		return true;
 
 	}
-
+	
 }

@@ -5,7 +5,7 @@
 <html lang="jp">
 <%-- ページのタイトルを設定する --%>
 <%
-pageContext.setAttribute("title", "コメント一覧", PageContext.PAGE_SCOPE);
+pageContext.setAttribute("title", "登録本一覧", PageContext.PAGE_SCOPE);
 %>
 <%@ include file="/WEB-INF/jsp/include/head.jsp"%>
 <%@ include file="/WEB-INF/jsp/include/css.jsp"%>

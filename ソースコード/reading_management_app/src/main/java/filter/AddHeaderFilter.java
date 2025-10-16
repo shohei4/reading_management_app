@@ -13,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
 /**
  * Servlet Filter implementation class AddHeaderFilter
  */
-@WebFilter(filterName = "AddHeaderFilter")
+@WebFilter("/*")
 public class AddHeaderFilter implements Filter {
 
 	/**

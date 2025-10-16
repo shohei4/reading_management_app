@@ -42,33 +42,33 @@ public class BookUpdate extends HttpServlet {
 	 */
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-
+		
 		//リクエストパラメータを取得
 		int id = Integer.parseInt(request.getParameter("id"));
 
 		try {
-
+			
 			//本情報を1件取得
 			BookItemLogic logic = new BookItemLogic();
 			BookItemModel model = logic.findOne(id);
-
+			
 			int isFinished = model.getIsFinished();
 			int isShared = model.getIsShared();
 			int isDeleted = model.getIsDeleted();
-
+			
 			//リクエストパラメータのnullチェック
 			String isFinishedStr = request.getParameter("isFinished");
-
+			
 			if (isFinishedStr != null) {
 				isFinished = Integer.parseInt(isFinishedStr);
 			}
 
 			String isSharedStr = request.getParameter("isShared");
-
+			
 			if (isSharedStr != null) {
 				isShared = Integer.parseInt(isSharedStr);
 			}
-
+			
 			String isDeletedStr = request.getParameter("isDeleted");
 			if (isDeletedStr != null) {
 				isDeleted = Integer.parseInt(isDeletedStr);
@@ -80,7 +80,7 @@ public class BookUpdate extends HttpServlet {
 			bookItem.setIsDeleted(isDeleted);
 
 			if (!logic.update(bookItem, id)) {
-
+				
 				// エラーがあったときは、bookList.jspへフォワードする。
 				//リクエストスコープに保存
 				request.setAttribute("bookItem", bookItem);

@@ -7,7 +7,7 @@ import java.sql.SQLException;
 import model.FavoriteModel;
 
 public class FavoriteDAO {
-
+	
 	/**
 	 * 	コメントのいいねを１件登録
 	 * @param connection
@@ -39,7 +39,7 @@ public class FavoriteDAO {
 
 		return true;
 	}
-
+	
 	/**
 	 * 返信のいいねを１件登録
 	 * @param connection
@@ -71,7 +71,7 @@ public class FavoriteDAO {
 
 		return true;
 	}
-
+	
 	/**
 	 * 	コメントのいいねを１件削除
 	 * @param connection
@@ -89,7 +89,7 @@ public class FavoriteDAO {
 
 			try (PreparedStatement stmt = connection.prepareStatement(sql)) {
 				stmt.setInt(1, model.getCommentId());
-				stmt.setInt(2, model.getUserId());
+				stmt.setInt(2,model.getUserId());
 
 				stmt.executeUpdate();
 			}
@@ -103,7 +103,7 @@ public class FavoriteDAO {
 		return true;
 
 	}
-
+	
 	/**
 	 * 返信のいいねを１件削除
 	 * @param connection
